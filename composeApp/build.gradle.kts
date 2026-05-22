@@ -36,11 +36,17 @@ kotlin {
                 implementation(libs.androidx.activity.compose)
                 // Dependency ML Kit untuk OCR
                 implementation("com.google.mlkit:text-recognition:16.0.0")
+                // --- TAMBAHKAN INI (CameraX) ---
+                val cameraVersion = "1.3.0"
+                implementation("androidx.camera:camera-camera2:$cameraVersion")
+                implementation("androidx.camera:camera-lifecycle:$cameraVersion")
+                implementation("androidx.camera:camera-view:$cameraVersion")
             }
         }
 
         // --- Bagian Utama yang Berbagi Kode ---
         val commonMain by getting {
+
             dependencies {
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
@@ -52,12 +58,15 @@ kotlin {
                 implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.0")
                 // Tetap gunakan ini untuk Navigation
                 implementation("org.jetbrains.androidx.navigation:navigation-compose:2.8.0-alpha08")
+                implementation("io.ktor:ktor-client-core:2.3.10")
+                implementation("io.ktor:ktor-client-content-negotiation:2.3.10")
+                implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.10")
             }
-        }
 
-        val commonTest by getting {
-            dependencies {
-                implementation(libs.kotlin.test)
+            val commonTest by getting {
+                dependencies {
+                    implementation(libs.kotlin.test)
+                }
             }
         }
 
@@ -101,18 +110,17 @@ android {
     }
 }
 
-dependencies {
-    debugImplementation(libs.compose.uiTooling)
-}
+    dependencies {
+        debugImplementation(libs.compose.uiTooling)
+    }
 
-compose.desktop {
-    application {
-        mainClass = "com.adamchaniago0025.ebrix.MainKt"
-
-        nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.adamchaniago0025.ebrix"
-            packageVersion = "1.0.0"
+    compose.desktop {
+        application {
+            mainClass = "com.adamchaniago0025.ebrix.MainKt"
+            nativeDistributions {
+                targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+                packageName = "com.adamchaniago0025.ebrix"
+                packageVersion = "1.0.0"
+            }
         }
     }
-}
