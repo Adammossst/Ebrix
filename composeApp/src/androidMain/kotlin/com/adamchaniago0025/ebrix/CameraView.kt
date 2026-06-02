@@ -2,11 +2,15 @@ package com.adamchaniago0025.ebrix.ui.com.adamchaniago0025.ebrix
 
 import android.content.Context
 import android.util.Log
+import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -49,11 +53,19 @@ actual fun CameraView(
                 val executor = ContextCompat.getMainExecutor(ctx)
 
                 cameraProviderFuture.addListener({
-                    val cameraProvider = cameraProviderFuture.get()
-                    val preview = Preview.Builder().build().also {
-                        it.setSurfaceProvider(previewView.surfaceProvider)
-                    }
-                    val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
+                    val cameraProvider =
+                        cameraProviderFuture.get()
+
+                    val preview =
+                        Preview.Builder()
+                            .build()
+
+                    preview.setSurfaceProvider(
+                        previewView.surfaceProvider
+                    )
+
+                    val cameraSelector =
+                        CameraSelector.DEFAULT_BACK_CAMERA
 
                     try {
                         cameraProvider.unbindAll()
@@ -84,6 +96,11 @@ actual fun CameraView(
                 }
         )
     }
+}
+
+@Composable
+fun Builder() {
+    TODO("Not yet implemented")
 }
 
 private fun takePhoto(
