@@ -6,3 +6,8 @@
 	<true/>
 </dict>
 </plist>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Aplikasi membutuhkan lokasi untuk mendeteksi blok lahan.</string>
+
+<key>NSCameraUsageDescription</key>
+<string>Aplikasi membutuhkan kamera untuk mengambil foto refraktometer.</string>

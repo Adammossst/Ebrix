@@ -1,60 +1,144 @@
 package com.adamchaniago0025.ebrix.ui
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import com.adamchaniago0025.ebrix.viewmodel.ScanViewModel
-import com.adamchaniago0025.ebrix.data.ScanData
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(
-    viewModel: ScanViewModel,
-    onAddClick: () -> Unit,
-    onItemClick: (Int) -> Unit
+fun LoginScreen(
+    onLoginClick: (
+        email: String,
+        password: String
+    ) -> Unit,
+    onRegisterClick: () -> Unit,
+    onForgotPasswordClick: () -> Unit,
+    errorMessage: String?
 ) {
-    val dataList by viewModel.dataList.collectAsState()
+    var email by remember {
+        mutableStateOf("")
+    }
+
+    var password by remember {
+        mutableStateOf("")
+    }
+
+    val greenColor = Color(0xFF059669)
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("E-Brix Home") })
-        },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onAddClick) {
-                Text("+")
-            }
+            CenterAlignedTopAppBar(
+                title = {
+                    Text("E-Brix Login")
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = greenColor,
+                    titleContentColor = Color.White
+                )
+            )
         }
-    ) { paddingValues ->
-        if (dataList.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                Text("Belum ada data scan.")
+    ) { padding ->
+
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .padding(24.dp)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.Center
+        ) {
+            OutlinedTextField(
+                value = email,
+                onValueChange = {
+                    email = it
+                },
+                label = {
+                    Text("Email / Username")
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
+
+            OutlinedTextField(
+                value = password,
+                onValueChange = {
+                    password = it
+                },
+                label = {
+                    Text("Password")
+                },
+                visualTransformation = PasswordVisualTransformation(),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            if (errorMessage != null) {
+                Spacer(
+                    modifier = Modifier.height(8.dp)
+                )
+
+                Text(
+                    text = errorMessage,
+                    color = Color.Red,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-                contentPadding = PaddingValues(16.dp)
+
+            Spacer(
+                modifier = Modifier.height(24.dp)
+            )
+
+            Button(
+                onClick = {
+                    onLoginClick(email, password)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = greenColor
+                )
             ) {
-                items(dataList) { data ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 8.dp)
-                            .clickable { onItemClick(data.id) }
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(text = "Petak: ${data.petak}", style = MaterialTheme.typography.titleMedium)
-                            Text(text = "Brix: ${data.brix}", style = MaterialTheme.typography.bodyMedium)
-                            Text(text = "Waktu: ${data.timestamp}", style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
+                Text("Login")
+            }
+
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
+
+            TextButton(
+                onClick = onForgotPasswordClick,
+                modifier = Modifier.align(Alignment.End)
+            ) {
+                Text("Forgot Password?")
+            }
+
+            TextButton(
+                onClick = onRegisterClick,
+                modifier = Modifier.align(
+                    Alignment.CenterHorizontally
+                )
+            ) {
+                Text("Belum punya akun? Register")
             }
         }
     }

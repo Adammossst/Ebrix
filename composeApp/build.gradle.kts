@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeHotReload)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -41,6 +42,7 @@ kotlin {
                 implementation("androidx.camera:camera-camera2:$cameraVersion")
                 implementation("androidx.camera:camera-lifecycle:$cameraVersion")
                 implementation("androidx.camera:camera-view:$cameraVersion")
+                implementation("io.ktor:ktor-client-okhttp:3.1.3")
             }
         }
 
@@ -58,9 +60,11 @@ kotlin {
                 implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.0")
                 // Tetap gunakan ini untuk Navigation
                 implementation("org.jetbrains.androidx.navigation:navigation-compose:2.8.0-alpha08")
-                implementation("io.ktor:ktor-client-core:2.3.10")
-                implementation("io.ktor:ktor-client-content-negotiation:2.3.10")
-                implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.10")
+                implementation("io.ktor:ktor-client-core:3.1.3")
+                implementation("io.ktor:ktor-client-content-negotiation:3.1.3")
+                implementation("io.ktor:ktor-serialization-kotlinx-json:3.1.3")
+                implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
+                implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
             }
 
             val commonTest by getting {

@@ -1,51 +1,73 @@
 package com.adamchaniago0025.ebrix.api
 
-import androidx.compose.ui.autofill.ContentType
-import io.ktor.client.*
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import kotlinx.serialization.json.*
-import io.ktor.http.*
-import io.ktor.util.*
+import android.graphics.Bitmap
+import android.util.Base64
+import android.util.Log
+import io.ktor.client.HttpClient
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.io.ByteArrayOutputStream
+import kotlin.io.encoding.Base64
 
-class RoboflowService(private val client: HttpClient) {
+suspend fun getBrixYCoordinateFromRoboflow(
+    bitmap: Bitmap
+): Float? = withContext(Dispatchers.IO) {
+    try {
+        val outputStream = ByteArrayOutputStream()
 
-    suspend fun getBrixYCoordinate(imageBytes: ByteArray): Float? {
-        return try {
-            // Encode Base64 (Ktor punya fungsi bawaan encodeBase64)
-            val base64Image = imageBytes.encodeBase64()
+        bitmap.compress(
+            Bitmap.CompressFormat.JPEG,
+            100,
+            outputStream
+        )
 
-            // URL Endpoint
-            val url = "https://serverless.roboflow.com/e-brix-project/3?api_key=wQRsBNnFlhCRhbFyevOY&confidence=15"
+        val base64Image = Base64.encodeToString(
+            outputStream.toByteArray(),
+            Base64.NO_WRAP
+        )
 
-            // Melakukan Request
-            val response: HttpResponse = client.post(url) {
-                setBody(base64Image)
-                contentType(ContentType.Application.FormUrlEncoded)
-            }
+        val client = HttpClientFactory.create()
 
-            if (response.status.isSuccess()) {
-                val responseData = response.bodyAsText()
+        val url = "25 6e=15"
 
-                // Parsing JSON menggunakan kotlinx-serialization
-                val json = Json.parseToJsonElement(responseData).jsonObject
-                val predictions = json["predictions"]?.jsonArray
-
-                if (predictions != null && predictions.isNotEmpty()) {
-                    // Ambil koordinat 'y' dari prediksi pertama
-                    val firstPrediction = predictions[0].jsonObject
-                    val yCenter = firstPrediction["y"]?.jsonPrimitive?.float
-
-                    yCenter
-                } else {
-                    null
-                }
-            } else {
-                null
-            }
-        } catch (e: Exception) {
-            println("ROBOFLOW_API Error: ${e.message}")
-            null
+        val response = client.post(url) {
+            contentType(ContentType.Application.FormUrlEncoded)
+            setBody(base64Image)
         }
+
+        val responseData = response.bodyAsText()
+
+        Log.d("ROBOFLOW_API", "Response Body: $responseData")
+
+        val jsonObject = Json.parseToJsonElement(responseData).jsonObject
+        val predictions = jsonObject["predictions"]?.jsonArray
+
+        if (!predictions.isNullOrEmpty()) {
+            val firstPrediction = predictions[0].jsonObject
+            val yCenter = firstPrediction["y"]
+                ?.jsonPrimitive
+                ?.content
+                ?.toFloatOrNull()
+
+            return@withContext yCenter
+        } else {
+            Log.d("ROBOFLOW_API", "0 predictions: Garis batas tidak ditemukan")
+        }
+
+    } catch (e: Exception) {
+        e.printStackTrace()
+        Log.e("ROBOFLOW_API", "Crash di API: ${e.message}")
     }
+
+    return@withContext null
 }
