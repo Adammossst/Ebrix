@@ -98,11 +98,6 @@ actual fun CameraView(
     }
 }
 
-@Composable
-fun Builder() {
-    TODO("Not yet implemented")
-}
-
 private fun takePhoto(
     context: Context,
     imageCapture: ImageCapture,

@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,7 +18,6 @@ import com.adamchaniago0025.ebrix.model.GeoJsonFeature
 import com.adamchaniago0025.ebrix.model.LahanGeoJsonFeature
 import com.adamchaniago0025.ebrix.viewmodel.ScanViewModel
 import kotlinx.coroutines.launch
-import kotlin.random.Random
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -389,9 +386,3 @@ private fun isPointInPolygon(
 
     return isInside
 }
-
-expect fun readImageBytes(
-    imagePath: String
-): ByteArray
-
-expect fun getCurrentTimestampText(): String

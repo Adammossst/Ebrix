@@ -10,7 +10,6 @@ import com.adamchaniago0025.ebrix.model.RegisterRequest
 import com.adamchaniago0025.ebrix.ui.DetailScreen
 import com.adamchaniago0025.ebrix.ui.ForgotPasswordScreen
 import com.adamchaniago0025.ebrix.ui.FormScreen
-import com.adamchaniago0025.ebrix.ui.HomeScreen
 import com.adamchaniago0025.ebrix.ui.LoginScreen
 import com.adamchaniago0025.ebrix.ui.RegisterScreen
 import com.adamchaniago0025.ebrix.viewmodel.ScanViewModel

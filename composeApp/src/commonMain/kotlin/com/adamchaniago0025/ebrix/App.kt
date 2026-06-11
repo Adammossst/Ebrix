@@ -12,7 +12,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.adamchaniago0025.ebrix.ui.DetailScreen
 import com.adamchaniago0025.ebrix.ui.FormScreen
-import com.adamchaniago0025.ebrix.ui.HomeScreen
 import com.adamchaniago0025.ebrix.viewmodel.ScanViewModel
 
 @Composable

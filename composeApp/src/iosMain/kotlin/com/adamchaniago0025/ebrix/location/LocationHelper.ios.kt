@@ -1,8 +1,6 @@
 package com.adamchaniago0025.ebrix.location
 
-import kotlinx.cinterop.ExperimentalForeignApi
 import platform.CoreLocation.*
-import platform.Foundation.NSObject
 
 actual class LocationHelper {
 
