@@ -2,12 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
+
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Aplikasi membutuhkan lokasi untuk mendeteksi blok lahan.</string>
+
+    <key>NSCameraUsageDescription</key>
+    <string>Aplikasi membutuhkan kamera untuk mengambil foto refraktometer.</string>
 </dict>
 </plist>
-<key>NSLocationWhenInUseUsageDescription</key>
-<string>Aplikasi membutuhkan lokasi untuk mendeteksi blok lahan.</string>
-
-<key>NSCameraUsageDescription</key>
-<string>Aplikasi membutuhkan kamera untuk mengambil foto refraktometer.</string>
